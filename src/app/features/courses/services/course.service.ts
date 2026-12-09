@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Course, CreateCourseDto, UpdateCourseDto } from '../models/course.model';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CourseService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/courses';
+  private apiUrl = `${environment.apiUri}/courses`;
 
   getCourses(): Observable<Course[]> {
     return this.http.get<Course[]>(this.apiUrl);
