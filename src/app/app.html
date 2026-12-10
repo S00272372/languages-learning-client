@@ -1,3 +1,15 @@
 <h1>Language Learning Platform</h1>
 
+<nav class="menu">
+  <a matButton routerLink="/courses">Courses</a>
+  <span class="spacer"></span>
+  @if (authService.isAuthenticated()) {
+    <span class="user-name">{{ authService.currentUser()?.name }}</span>
+    <button matButton="outlined" type="button" (click)="logout()">Log out</button>
+  } @else {
+    <a matButton routerLink="/login">Log in</a>
+    <a matButton routerLink="/register">Register</a>
+  }
+</nav>
+
 <router-outlet />
