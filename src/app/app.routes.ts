@@ -4,6 +4,7 @@ import { CourseDetails } from './features/courses/pages/course-details/course-de
 import { CourseForm } from './features/courses/pages/course-form/course-form';
 import { Register } from './features/auth/pages/register/register';
 import { Login } from './features/auth/pages/login/login';
+import { authGuard } from './core/auth/auth-guard';
 export const routes: Routes = [
   {
     path: '',
@@ -17,10 +18,12 @@ export const routes: Routes = [
 {
     path: 'courses/new',
     component: CourseForm,
+    canActivate: [authGuard],
   },
 {
     path: 'courses/:id/edit',
     component: CourseForm,
+    canActivate: [authGuard],
   },
   {
     path: 'courses/:id',

@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -22,12 +22,14 @@ import { LoginUserDto } from '../../../../core/models/user';
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
-export class Login {
+export class Login implements OnInit {
   private formBuilder = inject(FormBuilder);
   private authService = inject(AuthCustomService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
 
+  returnUrl = '';
   saving = signal(false);
   saveError = signal<string | null>(null);
 
@@ -35,6 +37,11 @@ export class Login {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
+
+  ngOnInit(): void {
+    //where the guard sent us from, home if we came straight here
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+  }
 
   onSubmit(): void {
     const credentials: LoginUserDto = this.loginForm.getRawValue();
@@ -48,7 +55,7 @@ export class Login {
         this.snackBar.open(`Welcome ${this.authService.currentUser()?.name}`, 'Close', {
           duration: 5000,
         });
-        this.router.navigate(['/courses']);
+        this.router.navigateByUrl(this.returnUrl);
       },
       error: (err: Error) => {
         this.saveError.set(err.message);
