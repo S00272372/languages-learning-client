@@ -3,6 +3,7 @@ import { CourseList } from './features/courses/pages/course-list/course-list';
 import { CourseDetails } from './features/courses/pages/course-details/course-details';
 import { CourseForm } from './features/courses/pages/course-form/course-form';
 import { Register } from './features/auth/pages/register/register';
+import { Login } from './features/auth/pages/login/login';
 export const routes: Routes = [
   {
     path: '',
@@ -28,5 +29,9 @@ export const routes: Routes = [
   {
     path: 'register',
     component: Register,
+  },
+  {
+    path: 'login',
+    component: Login,
   },
 ];
