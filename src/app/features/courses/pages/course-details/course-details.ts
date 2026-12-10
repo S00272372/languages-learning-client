@@ -7,6 +7,7 @@ import { CourseService } from '../../services/course.service';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { MatButtonModule } from '@angular/material/button';
 import { LessonList } from '../../../lessons/components/lesson-list/lesson-list';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-course-details',
@@ -17,6 +18,8 @@ import { LessonList } from '../../../lessons/components/lesson-list/lesson-list'
 export class CourseDetails {
   private courseService = inject(CourseService);
   private readonly router = inject(Router);
+  private authService = inject(AuthCustomService);
+  isAuthenticated = this.authService.isAuthenticated;
 
   readonly id = input.required<string>();
   readonly initial: LoadState<Course> = { status: 'loading' };

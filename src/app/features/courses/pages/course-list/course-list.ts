@@ -5,6 +5,7 @@ import { CourseService } from '../../services/course.service';
 import { withLoadState } from '../../../../shared/load-state';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-course-list',
@@ -14,6 +15,8 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class CourseList {
   private courseService = inject(CourseService);
+  private authService = inject(AuthCustomService);
+  isAuthenticated = this.authService.isAuthenticated;
 
   state = toSignal(withLoadState(this.courseService.getCourses()), { requireSync: true });
 }

@@ -6,6 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { CreateLessonDto, Lesson } from '../../models/lesson.model';
 import { LessonService } from '../../services/lesson.service';
 import { notBlank } from '../../../../shared/validators/not-blank.validator';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-lesson-list',
@@ -16,6 +17,8 @@ import { notBlank } from '../../../../shared/validators/not-blank.validator';
 export class LessonList implements OnInit {
   private formBuilder = inject(FormBuilder);
   private lessonService = inject(LessonService);
+  private authService = inject(AuthCustomService);
+  isAuthenticated = this.authService.isAuthenticated;
 
   readonly courseId = input.required<string>();
 
